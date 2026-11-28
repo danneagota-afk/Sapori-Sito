@@ -735,4 +735,11 @@ let signed=false;function label(){const ro=document.documentElement.lang==='ro';
 #shop .v7-card .sr89-quick{margin-top:auto!important;padding-top:10px!important;}
 @media(max-width:960px){#products{align-items:stretch!important;}#shop .v7-card .body{grid-template-columns:1fr!important;}#shop .v7-card .body h3{min-height:2.35em!important;}#shop .v7-card .sr89-quick{padding-top:8px!important;}}
 @media(max-width:650px){#shop .v7-card .body h3{min-height:0!important;}#shop .v7-card .status{min-height:0!important;}}
+</style><style id="sr98-pickup-layout">
+/* V98: equal-width date/time fields; stack on phones to avoid iOS native date overflow. */
+#cartdialog #sr28-pickup .sr28-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start;min-width:0;}
+#cartdialog #sr28-pickup .sr28-row > .field{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;margin:0;gap:6px;}
+#cartdialog #sr28-pickup input[name="pickupDate"],#cartdialog #sr28-pickup select[name="pickupTime"]{display:block;box-sizing:border-box;width:100%;min-width:0;max-width:100%;height:48px;min-height:48px;margin:0;padding:10px 12px;font-size:16px;line-height:normal;border-radius:7px;}
+#cartdialog #sr28-pickup input[name="pickupDate"]::-webkit-date-and-time-value{text-align:left;min-width:0;margin:0;}
+@media(max-width:650px){#cartdialog #sr28-pickup .sr28-row{grid-template-columns:minmax(0,1fr);gap:12px;}}
 </style></body></html>
