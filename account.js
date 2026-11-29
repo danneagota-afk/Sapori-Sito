@@ -29,11 +29,24 @@ let personalView='orders', profileDirty=false;
 const dirtyPrompt=()=>!profileDirty?Promise.resolve(true):srConfirm(at('Modifiche non salvate','Modificări nesalvate'),at('Vuoi uscire da questa sezione senza salvare?','Vrei să părăsești secțiunea fără să salvezi?'),at('Abbandona modifiche','Renunță la modificări'),at('Continua a modificare','Continuă editarea'));
 window.addEventListener('beforeunload',e=>{if(profileDirty){e.preventDefault();e.returnValue='';}});
 
+// V108: reveal the selected section on compact/mobile layouts, only after a user action.
+function sr108ScrollPersonal(view){
+  if(!window.matchMedia('(max-width: 900px)').matches)return;
+  requestAnimationFrame(()=>{
+    if(mode!=='signed'||personalView!==view||$('account').hidden||!window.matchMedia('(max-width: 900px)').matches)return;
+    const target=$(view==='orders'?'orders-view':'profile-view');
+    if(!target||target.hidden)return;
+    const stage=document.querySelector('.account-stage');
+    if(stage)stage.classList.add('sr108-selected');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'start',inline:'nearest',behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+  });
+}
 function renderPersonal(){
   if(!currentUser) return;
   const p=srProfileRead(currentUser), host=$('profile-view');profileDirty=false;
   const names={orders:at('I miei ordini','Comenzile mele'), profile:at('Dati personali','Date personale'), addresses:at('Indirizzo','Adresă'), preferences:at('Comunicazioni','Comunicări')};
-  document.querySelectorAll('[data-view]').forEach(b=>{ b.replaceChildren();const icon=el('span',({orders:'▤',profile:'○',addresses:'⌖',preferences:'✉'})[b.dataset.view],'nav-symbol');icon.setAttribute('aria-hidden','true');b.append(icon,el('span',names[b.dataset.view])); b.setAttribute('aria-pressed',String(b.dataset.view===personalView)); b.onclick=async()=>{if(accountBusy||personalView===b.dataset.view||!await dirtyPrompt())return;profileDirty=false;personalView=b.dataset.view;msg();renderPersonal();}; });
+  document.querySelectorAll('[data-view]').forEach(b=>{ b.replaceChildren();const icon=el('span',({orders:'▤',profile:'○',addresses:'⌖',preferences:'✉'})[b.dataset.view],'nav-symbol');icon.setAttribute('aria-hidden','true');b.append(icon,el('span',names[b.dataset.view])); b.setAttribute('aria-pressed',String(b.dataset.view===personalView)); b.onclick=async()=>{if(accountBusy)return;const view=b.dataset.view;if(personalView===view){sr108ScrollPersonal(view);return;}if(!await dirtyPrompt())return;profileDirty=false;personalView=view;msg();renderPersonal();sr108ScrollPersonal(view);}; });
   $('orders-view').hidden=personalView!=='orders'; host.hidden=personalView==='orders'; host.replaceChildren(); if(host.hidden) return;
 
   const head=el('div',null,'view-head');
