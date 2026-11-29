@@ -774,4 +774,43 @@ let signed=false;function label(){const ro=document.documentElement.lang==='ro';
 #cartdialog .sr26-cart-footer #sr28-finish.sr26-primary:hover{background:#453126!important;}
 #cartdialog .sr28-success::after{content:'';display:block;width:76px;height:4px;border-radius:4px;background:#d7c6b2;margin:14px auto 0;opacity:.8;}
 @media(max-width:600px){#cartdialog .sr28-success h2{font-size:31px;text-align:left;}#cartdialog .sr28-success>p{text-align:left;font-size:16px;}#cartdialog .sr28-success .sr28-status{margin-left:0;margin-right:auto;}#cartdialog .sr28-success .sr28-box{border-radius:18px;padding:18px 16px 14px;}#cartdialog .sr28-success .sr28-box p{font-size:16px;line-height:1.55;}#cartdialog .sr28-success::after{display:none;}#cartdialog .sr26-cart-footer #sr28-finish.sr26-primary{min-height:56px;font-size:17px;}}
-</style><style id="sr107-checkout">#cartdialog .sr28-success .sr28-box a{display:flex;justify-content:center;align-items:center;min-height:44px;text-align:center;padding:9px 12px;border:1px solid #cbbba8;border-radius:6px;text-decoration:none}#cartdialog .sr28-success .sr28-box p:has(a[href^="track.html"]){border:0;margin-top:18px}#cartdialog .sr28-success .sr28-box a[href^="track.html"]{background:#49362a;border-color:#49362a;color:#fffdf9}#cartdialog:has(.sr28-success) .sr33-progress i{background:#80634e!important}#cartdialog:has(.sr28-success) #sr96-cart-status{display:none!important}#shop .v7-card:has(.sr89-confirm) .body{flex:0 0 auto!important}#shop .v7-card:has(.sr89-confirm) .sr89-quick{margin-top:12px!important}#products:has(.sr89-confirm) .v7-card .body{flex:0 0 auto!important}#products:has(.sr89-confirm) .v7-card .sr89-quick{margin-top:12px!important}#products:has(.sr89-confirm){align-items:start!important}@media(max-width:650px){#cartdialog .sr28-success .sr28-box p{overflow-wrap:anywhere}}</style></body></html>
+</style><style id="sr107-checkout">#cartdialog .sr28-success .sr28-box a{display:flex;justify-content:center;align-items:center;min-height:44px;text-align:center;padding:9px 12px;border:1px solid #cbbba8;border-radius:6px;text-decoration:none}#cartdialog .sr28-success .sr28-box p:has(a[href^="track.html"]){border:0;margin-top:18px}#cartdialog .sr28-success .sr28-box a[href^="track.html"]{background:#49362a;border-color:#49362a;color:#fffdf9}#cartdialog:has(.sr28-success) .sr33-progress i{background:#80634e!important}#cartdialog:has(.sr28-success) #sr96-cart-status{display:none!important}#shop .v7-card:has(.sr89-confirm) .body{flex:0 0 auto!important}#shop .v7-card:has(.sr89-confirm) .sr89-quick{margin-top:12px!important}#products:has(.sr89-confirm) .v7-card .body{flex:0 0 auto!important}#products:has(.sr89-confirm) .v7-card .sr89-quick{margin-top:12px!important}#products:has(.sr89-confirm){align-items:start!important}@media(max-width:650px){#cartdialog .sr28-success .sr28-box p{overflow-wrap:anywhere}}</style><style id="sr109-cart-brown-fix">
+/* V109: force the add-to-cart / quantity-confirm UI to stay in the editorial brown palette. */
+.sr89-quick .sr89-open,
+.sr89-quick .sr89-confirm,
+#productdetail #sr26-add-detail,
+#cartdialog .sr26-primary,
+#continue{
+  background:#4f392c !important;
+  border-color:#4f392c !important;
+  color:#fffdf8 !important;
+  box-shadow:none !important;
+}
+@media(hover:hover){
+  .sr89-quick .sr89-open:not(:disabled):hover,
+  .sr89-quick .sr89-confirm:not(:disabled):hover,
+  #productdetail #sr26-add-detail:not(:disabled):hover,
+  #cartdialog .sr26-primary:not(:disabled):hover,
+  #continue:not(:disabled):hover{
+    background:#453126 !important;
+    border-color:#453126 !important;
+  }
+}
+.sr89-quick .sr89-open:disabled,
+.sr89-quick .sr89-confirm:disabled,
+#productdetail #sr26-add-detail:disabled,
+#cartdialog .sr26-primary:disabled,
+#continue:disabled{
+  background:#eee7dc !important;
+  border-color:#ded2c3 !important;
+  color:#716358 !important;
+}
+#toast,
+#toast.sr93-added{
+  background:#fffaf3 !important;
+  color:#49362a !important;
+  border:1px solid #d9c9b6 !important;
+}
+#toast.sr93-added::before{border-color:#725039 !important;}
+#sr96-cart-status[data-state=saved]{color:#6f4f38 !important;}
+</style></body></html>
