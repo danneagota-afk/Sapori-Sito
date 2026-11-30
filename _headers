@@ -2,11 +2,49 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Robots-Tag: noindex, nofollow
-  Cache-Control: no-cache
   Permissions-Policy: geolocation=(), microphone=()
+/account
+  X-Frame-Options: DENY
+  Cache-Control: no-store
 /account.html
   X-Frame-Options: DENY
   Cache-Control: no-store
+/account/
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/track
+  X-Frame-Options: DENY
+  Cache-Control: no-store
 /track.html
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/track/
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/guest-orders
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/guest-orders.html
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/guest-orders/
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/order-payment
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/order-payment.html
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/order-payment/
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/payment-return
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/payment-return.html
+  X-Frame-Options: DENY
+  Cache-Control: no-store
+/payment-return/
   X-Frame-Options: DENY
   Cache-Control: no-store
