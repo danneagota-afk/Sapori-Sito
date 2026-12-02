@@ -69,11 +69,11 @@ window.sr95BeforeCheckout=async()=>{const before=normalize(state.cart),ok=await 
 window.sr95IsAccount=()=>mode==='account';
 window.sr95CanEdit=()=>mode!=='loading';
 window.sr95OrderDone=v=>{if(mode!=='account')return;baseline=normalize(v);state.cart={...baseline};sync().catch(()=>{})};
-function refresh(){if(!document.hidden&&(!window.sr95CheckoutBusy?.()||mode==='loading'))sync().catch(()=>{})}
+function refresh(){if(!document.hidden&&(!window.sr95CheckoutBusy?.()||mode==='loading'))sync().then(ok=>{if(ok)window.sr118Reorder?.()}).catch(()=>{})}
 function periodic(){if(mode!=='guest')refresh()}
 window.addEventListener('sr48-language-ready',status);window.addEventListener('focus',refresh);window.addEventListener('pageshow',refresh);window.addEventListener('online',refresh);document.addEventListener('visibilitychange',refresh);
 window.addEventListener('sr72-auth-change',()=>{if(mode==='loading')return;stopped=true;location.reload()});
 window.addEventListener('storage',e=>{if(uid&&e.key?.startsWith(ownPrefix()))refresh()});
 for(const id of ['cartbtn','bottomcart'])document.getElementById(id)?.addEventListener('click',refresh);
-setInterval(periodic,20000);status();sync().then(()=>{if(!stopped&&mode!=='loading')render()});
+setInterval(periodic,60000);status();sync().then(()=>{if(!stopped&&mode!=='loading'){window.sr118Reorder?.();render()}});
 })();
